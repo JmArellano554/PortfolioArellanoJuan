@@ -3,265 +3,480 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Juan Arellano | Backend Java Developer</title>
+  <meta name="theme-color" content="#111111" />
+  <title>Juan Marcelo Arellano | Desarrollador Backend Java y Spring Boot</title>
+  <meta name="description" content="Portfolio de Juan Marcelo Arellano, Técnico Superior en Desarrollo de Software enfocado en backend con Java, Spring Boot, APIs REST, Python y Django." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Juan Marcelo Arellano" />
+  <meta property="og:title" content="Juan Marcelo Arellano | Desarrollador Backend Java y Spring Boot" />
+  <meta property="og:description" content="Desarrollador backend enfocado en Java, Spring Boot, APIs REST, Python y Django." />
+  <meta property="og:url" content="https://jmarellano554.github.io/PortfolioArellanoJuan/" />
+  <meta property="og:image" content="https://jmarellano554.github.io/PortfolioArellanoJuan/logo.png" />
+  <meta property="og:image:alt" content="Logo de Juan Marcelo Arellano, desarrollador de software" />
+  <link rel="canonical" href="https://jmarellano554.github.io/PortfolioArellanoJuan/" />
+  <link rel="icon" type="image/png" href="favicon.png" sizes="48x48" />
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <script>
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const initialTheme = savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+
+    document.documentElement.dataset.theme = initialTheme;
+    document.querySelector('meta[name="theme-color"]').content =
+      initialTheme === "dark" ? "#111111" : "#FFFFFF";
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
 
-<main class="container">
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">JA</span>
+        <span class="brand-name">Juan Arellano</span>
+      </a>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-text">
-      <h1>JUAN MARCELO ARELLANO<br></h1>
-      <span>Backend Java Developer</span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
 
-      <p class="hero-subtitle">
-        &gt; Especializado en Java & Spring Boot <br>
-        APIs REST · SQL · Arquitectura por capas
-      </p>
-    </div>
-
-    <div class="hero-visual">
-      <img 
-        src="logo.png" 
-        alt="Logo Backend Java Developer"
-        class="hero-logo"
-      />
-    </div>
-
-    <button id="theme-toggle" class="theme-toggle">
-      <i class="fa-solid fa-moon"></i>
-    </button>
-  </section>
-
-
-  <!-- SOBRE MI -->
-  <section class="stack">
-    <h2>SOBRE MÍ</h2>
-    <p>
-      Desarrollador Backend con especialización en Java y Spring Boot, orientado al diseño de APIs REST robustas y arquitectura desacoplada bajo principios de código limpio. Experiencia en modelado relacional con SQL/MySQL y optimización de lógica de negocio. Enfoque en escalabilidad, mantenibilidad y resolución eficiente de problemas en equipos ágiles.
-    </p>
-  </section>
-
-
-  <!-- PROYECTOS -->
-  <section class="projects">
-    <h2>PROYECTOS DESTACADOS</h2>
-
-    <div class="project-cards">
-
-      <article class="project-card">
-        <h3>Sistema de Gestión de Turnos</h3>
-        <ul>
-          <li>API REST desarrollada con Spring Boot</li>
-          <li>CRUD completo con validaciones backend</li>
-          <li>Persistencia con MySQL y consultas SQL</li>
-          <li>Arquitectura por capas (Controller · Service · Repository)</li>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li><a class="nav-link" href="#sobre-mi">Sobre mí</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#proyectos">Proyectos</a></li>
+          <li><a class="nav-link" href="#contacto">Contacto</a></li>
         </ul>
-      </article>
 
-      <article class="project-card">
-        <h3>Sistema de Gestión Comercial</h3>
-        <ul>
-          <li>Gestión de usuarios y operaciones comerciales</li>
-          <li>Lógica de negocio y manejo de excepciones</li>
-          <li>Programación funcional en Java</li>
-          <li>Pruebas y validación de endpoints con Postman</li>
-        </ul>
-      </article>
-
-    </div>
-  </section>
-
-
-  <!-- STACK -->
-<section class="stack">
-  <h2>STACK TECNOLÓGICO</h2>
-
-  <!-- Backend -->
-  <div class="stack-category">
-    <h3>Backend</h3>
-    <div class="stack-grid">
-
-      <div class="tech-card">
-        <i class="devicon-java-plain colored"></i>
-        <span>Java</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar tema">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
       </div>
+    </nav>
+  </header>
 
-      <div class="tech-card">
-        <i class="devicon-spring-plain colored"></i>
-        <span>Spring Boot</span>
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="inicio" tabindex="-1" aria-labelledby="hero-title">
+      <div class="hero-grid container">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="indicator" aria-hidden="true"></span> Disponible para oportunidades</p>
+          <h1 id="hero-title">Juan Marcelo <span>Arellano</span></h1>
+          <p class="hero-role">Desarrollador Backend <span aria-hidden="true">|</span> Java · Spring Boot · Python · Django</p>
+          <p class="hero-description">
+            Desarrollador de software enfocado en la construcción de aplicaciones backend,
+            APIs REST y sistemas de gestión. Experiencia desarrollando soluciones con Java,
+            Spring Boot, Python y Django, trabajando con bases de datos relacionales y arquitectura por capas.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#proyectos">Ver proyectos</a>
+            <a class="button button-secondary" href="cv/CV dev Juan Arellano.pdf" download="CV dev Juan Arellano.pdf">
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              Descargar CV
+            </a>
+            <a class="button button-secondary" href="#contacto">Contactar</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="code-window" aria-hidden="true">
+            <div class="code-window-bar">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="code-window-content">
+              <p><span>01</span> <b>developer</b>.build({</p>
+              <p><span>02</span> &nbsp; language: <em>"Java"</em>,</p>
+              <p><span>03</span> &nbsp; framework: <em>"Spring Boot"</em>,</p>
+              <p><span>04</span> &nbsp; focus: <em>"Backend"</em></p>
+              <p><span>05</span> });</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="tech-card">
-        <i class="devicon-hibernate-plain colored"></i>
-        <span>JPA / Hibernate</span>
+    <section id="sobre-mi" class="section anchor-section" tabindex="-1" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Perfil profesional</p>
+          <h2 id="about-title">Sobre mí</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="about-lead">
+              Soy Juan Marcelo Arellano, Técnico Superior en Desarrollo de Software
+              y desarrollador orientado principalmente al <strong>Backend</strong>.
+            </p>
+            <p>
+              Construyo soluciones centradas en APIs REST, lógica de negocio y persistencia
+              de datos. Trabajo con Java y Spring Boot para desarrollar aplicaciones organizadas,
+              mantenibles y alineadas con arquitectura por capas y programación orientada a objetos.
+            </p>
+            <p>
+              También incorporo Python y Django en mi perfil tecnológico, y manejo bases de datos
+              relacionales como PostgreSQL y MySQL. Utilizo Git y GitHub como herramientas habituales
+              para el control de versiones y la colaboración en el desarrollo.
+            </p>
+          </div>
+
+          <aside class="about-profile card" aria-label="Datos profesionales">
+            <div class="profile-item">
+              <span class="profile-label">Formación</span>
+              <strong>Técnico Superior en Desarrollo de Software</strong>
+            </div>
+            <div class="profile-item">
+              <span class="profile-label">Orientación</span>
+              <strong>Desarrollo Backend</strong>
+            </div>
+            <div class="profile-item">
+              <span class="profile-label">Especialidad</span>
+              <strong>Java · Spring Boot · APIs REST</strong>
+            </div>
+            <div class="profile-item">
+              <span class="profile-label">Bases de datos</span>
+              <strong>PostgreSQL · MySQL</strong>
+            </div>
+          </aside>
+        </div>
       </div>
+    </section>
 
-      <div class="tech-card">
-        <i class="fa-solid fa-code"></i>
-        <span>REST APIs</span>
+    <section id="skills" class="section anchor-section" tabindex="-1" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Tecnologías</p>
+          <h2 id="skills-title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skills-category skills-category-primary">
+            <header class="skills-category-header">
+              <span class="skills-category-index" aria-hidden="true">01</span>
+              <h3>Backend principal</h3>
+            </header>
+            <div class="skill-list">
+              <div class="skill-card skill-card-featured" title="Java">
+                <i class="devicon-java-plain colored" aria-hidden="true"></i>
+                <span>Java</span>
+              </div>
+              <div class="skill-card skill-card-featured" title="Spring Boot">
+                <i class="devicon-spring-plain colored" aria-hidden="true"></i>
+                <span>Spring Boot</span>
+              </div>
+              <div class="skill-card" title="Spring MVC">
+                <i class="devicon-spring-plain colored" aria-hidden="true"></i>
+                <span>Spring MVC</span>
+              </div>
+              <div class="skill-card" title="Spring Data JPA">
+                <i class="devicon-spring-plain colored" aria-hidden="true"></i>
+                <span>Spring Data JPA</span>
+              </div>
+              <div class="skill-card" title="Hibernate">
+                <i class="devicon-hibernate-plain colored" aria-hidden="true"></i>
+                <span>Hibernate</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skills-category">
+            <header class="skills-category-header">
+              <span class="skills-category-index" aria-hidden="true">02</span>
+              <h3>Backend complementario</h3>
+            </header>
+            <div class="skill-list">
+              <div class="skill-card" title="Python">
+                <i class="devicon-python-plain colored" aria-hidden="true"></i>
+                <span>Python</span>
+              </div>
+              <div class="skill-card" title="Django">
+                <i class="devicon-django-plain colored" aria-hidden="true"></i>
+                <span>Django</span>
+              </div>
+              <div class="skill-card" title="APIs REST">
+                <i class="fa-solid fa-arrow-right-arrow-left" aria-hidden="true"></i>
+                <span>APIs REST</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skills-category">
+            <header class="skills-category-header">
+              <span class="skills-category-index" aria-hidden="true">03</span>
+              <h3>Bases de datos</h3>
+            </header>
+            <div class="skill-list">
+              <div class="skill-card" title="PostgreSQL">
+                <i class="devicon-postgresql-plain colored" aria-hidden="true"></i>
+                <span>PostgreSQL</span>
+              </div>
+              <div class="skill-card" title="MySQL">
+                <i class="devicon-mysql-plain colored" aria-hidden="true"></i>
+                <span>MySQL</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skills-category">
+            <header class="skills-category-header">
+              <span class="skills-category-index" aria-hidden="true">04</span>
+              <h3>Frontend</h3>
+            </header>
+            <div class="skill-list">
+              <div class="skill-card" title="HTML5">
+                <i class="devicon-html5-plain colored" aria-hidden="true"></i>
+                <span>HTML5</span>
+              </div>
+              <div class="skill-card" title="CSS3">
+                <i class="devicon-css3-plain colored" aria-hidden="true"></i>
+                <span>CSS3</span>
+              </div>
+              <div class="skill-card" title="JavaScript">
+                <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
+                <span>JavaScript</span>
+              </div>
+              <div class="skill-card" title="Angular">
+                <i class="devicon-angularjs-plain colored" aria-hidden="true"></i>
+                <span>Angular</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skills-category">
+            <header class="skills-category-header">
+              <span class="skills-category-index" aria-hidden="true">05</span>
+              <h3>Herramientas</h3>
+            </header>
+            <div class="skill-list">
+              <div class="skill-card" title="Git">
+                <i class="devicon-git-plain colored" aria-hidden="true"></i>
+                <span>Git</span>
+              </div>
+              <div class="skill-card" title="GitHub">
+                <i class="devicon-github-original" aria-hidden="true"></i>
+                <span>GitHub</span>
+              </div>
+              <div class="skill-card" title="Postman">
+                <i class="devicon-postman-plain colored" aria-hidden="true"></i>
+                <span>Postman</span>
+              </div>
+              <div class="skill-card" title="IntelliJ IDEA">
+                <i class="devicon-intellij-plain colored" aria-hidden="true"></i>
+                <span>IntelliJ IDEA</span>
+              </div>
+              <div class="skill-card" title="Visual Studio Code">
+                <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
+                <span>Visual Studio Code</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="tech-card">
-        <i class="fa-solid fa-triangle-exclamation"></i>
-        <span>Exception Handling</span>
+    <section id="proyectos" class="section anchor-section" tabindex="-1" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Trabajo seleccionado</p>
+          <h2 id="projects-title">Proyectos destacados</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-card-featured">
+            <figure class="project-media project-media-pending">
+              <figcaption>
+                <span class="project-media-icon" aria-hidden="true"><i class="fa-regular fa-image"></i></span>
+                Captura real pendiente de incorporar
+              </figcaption>
+            </figure>
+            <div class="project-content">
+              <p class="eyebrow">Sistema web · Python / Django</p>
+              <h3>Sistema de Gestión de Reportes de Incidentes</h3>
+              <p class="project-description">
+                Aplicación web desarrollada para el Centro de Monitoreo Municipal de Barranqueras,
+                destinada a digitalizar y centralizar el registro y seguimiento de incidentes.
+              </p>
+
+              <div class="project-detail">
+                <h4>Problema que resuelve</h4>
+                <p>Centraliza digitalmente el registro y seguimiento de incidentes del Centro de Monitoreo.</p>
+              </div>
+
+              <div class="project-detail">
+                <h4>Funcionalidades principales</h4>
+                <ul class="project-features">
+                  <li>Registro y administración de incidentes.</li>
+                  <li>Gestión de usuarios y perfiles con roles de administrador y operador.</li>
+                  <li>Filtros, búsqueda y exportación de reportes CSV.</li>
+                  <li>Despliegue en servidor institucional Linux.</li>
+                </ul>
+              </div>
+
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Django</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">Bootstrap</span>
+                <span class="tag">JavaScript</span>
+              </div>
+
+              <div class="project-actions">
+                <span class="project-link-pending">Repositorio GitHub pendiente de confirmar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="project-media project-media-pending">
+              <figcaption>
+                <span class="project-media-icon" aria-hidden="true"><i class="fa-regular fa-image"></i></span>
+                Captura real pendiente de incorporar
+              </figcaption>
+            </figure>
+            <div class="project-content">
+              <p class="eyebrow">API REST · Java / Spring Boot</p>
+              <h3>Sistema de Gestión de Pedidos</h3>
+              <p class="project-description">
+                API REST orientada a la gestión de pedidos y usuarios, organizada mediante
+                arquitectura por capas y persistencia relacional.
+              </p>
+
+              <div class="project-detail">
+                <h4>Problema que resuelve</h4>
+                <p>Organiza la gestión de pedidos y usuarios con persistencia en una base de datos relacional.</p>
+              </div>
+
+              <div class="project-detail">
+                <h4>Funcionalidades principales</h4>
+                <ul class="project-features">
+                  <li>Gestión de pedidos y usuarios.</li>
+                  <li>API REST con arquitectura por capas.</li>
+                  <li>Persistencia relacional con PostgreSQL.</li>
+                </ul>
+              </div>
+
+              <div class="project-tags">
+                <span class="tag tag-accent">Java</span>
+                <span class="tag tag-accent">Spring Boot</span>
+                <span class="tag">Spring Data JPA</span>
+                <span class="tag">PostgreSQL</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="button button-secondary" href="https://github.com/JmArellano554/designclez-gestor-pedidos" target="_blank" rel="noopener noreferrer" aria-label="Ver en GitHub el frontend del sistema de gestión de pedidos">
+                  <i class="fa-brands fa-github" aria-hidden="true"></i>
+                  GitHub · frontend
+                </a>
+                <span class="project-link-pending">Repositorio del backend pendiente de confirmar</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <figure class="project-media project-media-pending">
+              <figcaption>
+                <span class="project-media-icon" aria-hidden="true"><i class="fa-regular fa-image"></i></span>
+                Captura real pendiente de incorporar
+              </figcaption>
+            </figure>
+            <div class="project-content">
+              <p class="eyebrow">Aplicación de gestión</p>
+              <h3>Sistema de Gestión Comercial</h3>
+              <p class="project-description">
+                Sistema orientado a la gestión de usuarios y operaciones comerciales, con lógica
+                de negocio y manejo de excepciones.
+              </p>
+
+              <div class="project-detail">
+                <h4>Problema que resuelve</h4>
+                <p>Facilita la gestión de usuarios y operaciones de un entorno comercial.</p>
+              </div>
+
+              <div class="project-detail">
+                <h4>Funcionalidades principales</h4>
+                <ul class="project-features">
+                  <li>Gestión de usuarios y operaciones comerciales.</li>
+                  <li>Lógica de negocio y manejo de excepciones.</li>
+                  <li>Programación funcional en Java.</li>
+                  <li>Pruebas y validación de endpoints con Postman.</li>
+                </ul>
+              </div>
+
+              <div class="project-tags">
+                <span class="tag tag-accent">Java</span>
+                <span class="tag">Postman</span>
+              </div>
+
+              <div class="project-actions">
+                <span class="project-link-pending">Repositorio GitHub pendiente de confirmar</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
+    </section>
 
-    </div>
-  </div>
+    <section id="contacto" class="section anchor-section" tabindex="-1" aria-labelledby="contact-title">
+      <div class="container contact-panel">
+        <p class="eyebrow">Contacto</p>
+        <h2 id="contact-title">¿Trabajamos juntos?</h2>
+        <p class="contact-description">
+          Estoy abierto a nuevas oportunidades profesionales, desafíos tecnológicos y proyectos de desarrollo de software.
+        </p>
 
-  <!-- Base de Datos -->
-  <div class="stack-category">
-    <h3>Base de Datos</h3>
-    <div class="stack-grid">
-
-      <div class="tech-card">
-        <i class="devicon-mysql-plain colored"></i>
-        <span>MySQL</span>
+        <div class="contact-actions">
+          <a class="button button-primary" href="mailto:arellanojuan554@gmail.com">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            Contactar por correo
+          </a>
+          <a class="button button-secondary" href="https://github.com/JmArellano554" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            GitHub
+          </a>
+          <a class="button button-secondary" href="https://www.linkedin.com/in/juan-arellano/" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            LinkedIn
+          </a>
+          <a class="button button-secondary" href="cv/CV dev Juan Arellano.pdf" download="CV dev Juan Arellano.pdf">
+            <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+            Descargar CV
+          </a>
+        </div>
       </div>
+    </section>
+  </main>
 
-      <div class="tech-card">
-        <i class="fa-solid fa-database"></i>
-        <span>SQL</span>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Arquitectura & Patrones -->
-  <div class="stack-category">
-    <h3>Arquitectura & Patrones</h3>
-    <div class="stack-grid">
-
-      <div class="tech-card">
-        <i class="fa-solid fa-layer-group"></i>
-        <span>DTO Pattern</span>
-      </div>
-
-      <div class="tech-card">
-        <i class="fa-solid fa-sitemap"></i>
-        <span>Arquitectura en Capas</span>
-      </div>
-
-      <div class="tech-card">
-        <i class="fa-solid fa-diagram-project"></i>
-        <span>Modelo MVC</span>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Herramientas -->
-  <div class="stack-category">
-    <h3>Herramientas</h3>
-    <div class="stack-grid">
-
-      <div class="tech-card">
-        <i class="devicon-maven-plain colored"></i>
-        <span>Maven</span>
-      </div>
-
-      <div class="tech-card">
-        <i class="devicon-git-plain colored"></i>
-        <span>Git</span>
-      </div>
-      <div class="tech-card">
-        <i class="devicon-github-original"></i>
-        <span>GitHub</span>
-      </div>
-
-      <div class="tech-card">
-        <i class="devicon-postman-plain colored"></i>
-        <span>Postman</span>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- Metodologías -->
-  <div class="stack-category">
-    <h3>Metodologías</h3>
-    <div class="stack-grid">
-
-      <div class="tech-card">
-        <i class="fa-solid fa-people-group"></i>
-        <span>Scrum</span>
-      </div>
-
-      <div class="tech-card">
-        <i class="fa-solid fa-diagram-project"></i>
-        <span>Kanban</span>
-      </div>
-
-    </div>
-  </div>
-
-</section>
-
-
-
-  <!-- DESCARGAR CV -->
-  <section>
-      <a href="cv/CV dev Juan Arellano.pdf" 
-      download="CV dev Juan Arellano.pdf" 
-      target="_blank"
-      class="cv-download">
-      <i class="fa-solid fa-download"></i>
-      Descargar CV
-    </a>
-  </section>
-
-
-  <!-- CONTACTO -->
-  <section class="contact-info">
-    <h2>CONTACTO</h2>
-
-    <div class="contact-links">
-      <a href="https://www.linkedin.com/in/juan-arellano/" target="_blank" class="contact-item">
-        <i class="fa-brands fa-linkedin-in"></i>
-        <span>LinkedIn</span>
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="copyright">&copy; <span id="current-year"></span> Juan Marcelo Arellano</p>
+      <a class="footer-link" href="https://jmarellano554.github.io/PortfolioArellanoJuan/" target="_blank" rel="noopener noreferrer">
+        Portfolio online
+        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
-
-      <a href="https://github.com/JmArellano554" target="_blank" class="contact-item">
-        <i class="fa-brands fa-github"></i>
-        <span>GitHub</span>
-      </a>
-
-      <a href="mailto:arellanojuan554@gmail.com" class="contact-item">
-        <i class="fa-solid fa-envelope"></i>
-        <span>arellanojuan554@gmail.com</span>
-      </a>
     </div>
-  </section>
+  </footer>
 
-</main>
-
-
-<!-- SCRIPT MODO OSCURO -->
-<script>
-  const toggleBtn = document.getElementById('theme-toggle');
-  const icon = toggleBtn.querySelector('i');
-
-  if (localStorage.getItem('theme') === 'light') {
-    document.body.classList.add('light-mode');
-    icon.classList.replace('fa-moon', 'fa-sun');
-  }
-
-  toggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('light-mode');
-    const isLight = document.body.classList.contains('light-mode');
-    localStorage.setItem('theme', isLight ? 'light' : 'dark');
-    icon.classList.toggle('fa-moon');
-    icon.classList.toggle('fa-sun');
-  });
-</script>
-
+  <script src="js/theme.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
